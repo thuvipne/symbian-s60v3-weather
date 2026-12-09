@@ -1,0 +1,19 @@
+#ifndef WEATHERAPP_HRH
+#define WEATHERAPP_HRH
+
+enum TWeatherCommands {
+    ECmdUpdateNow = 0x6001,
+    ECmdSearchCity,
+    ECmdSavedCities,
+    ECmdDeleteCity,
+    ECmdCalendarNote,
+    ECmdClearOldCache,
+    ECmdAutoUpdate,
+    ECmdSelectIap,
+    ECmdLanguage,
+    ECmdAbout,
+    ECmdCancelBusy,
+    ECmdRealExit
+};
+
+#endif // WEATHERAPP_HRH

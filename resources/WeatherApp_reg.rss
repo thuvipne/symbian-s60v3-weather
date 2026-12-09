@@ -1,0 +1,15 @@
+#include <appinfo.rh>
+#include "WeatherApp.rsg"
+
+UID2 KUidAppRegistrationResourceFile
+UID3 0x2000E028
+
+RESOURCE APP_REGISTRATION_INFO {
+    app_file = "ForecaWeather_2000E028";
+    localisable_resource_file = "\\resource\\apps\\ForecaWeather_2000E028";
+    localisable_resource_id = R_TT_LOCALISABLE_APP_INFO;
+    hidden = KAppNotHidden;
+    embeddability = KAppNotEmbeddable;
+    newfile = KAppDoesNotSupportNewFile;
+    launch = KAppLaunchInForeground;
+}

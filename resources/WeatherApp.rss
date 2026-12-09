@@ -1,0 +1,163 @@
+NAME THOI
+
+CHARACTER_SET UTF8
+
+#include <eikon.rh>
+#include <eikon.hrh>
+#include <avkon.rsg>
+#include <avkon.rh>
+#include <avkon.hrh>
+#include <appinfo.rh>
+#include "WeatherApp.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+
+RESOURCE TBUF { buf = ""; }
+
+RESOURCE EIK_APP_INFO {
+    menubar = r_tt_menubar;
+    cba     = r_tt_cba_options_exit;
+}
+
+RESOURCE CBA r_tt_cba_options_exit {
+    buttons = {
+        CBA_BUTTON { id = EAknSoftkeyOptions; txt = "Options"; },
+        CBA_BUTTON { id = EAknSoftkeyExit;    txt = "Hide"; }
+    };
+}
+
+RESOURCE CBA r_tt_cba_cancel {
+    buttons = {
+        CBA_BUTTON { id = ECmdCancelBusy; txt = "Cancel"; },
+        CBA_BUTTON { id = ECmdCancelBusy; txt = "Cancel"; }
+    };
+}
+
+RESOURCE MENU_BAR r_tt_menubar {
+    titles = {
+        MENU_TITLE { menu_pane = r_tt_menu; txt = "Options"; }
+    };
+}
+
+RESOURCE MENU_PANE r_tt_menu {
+    items = {
+        MENU_ITEM { command = ECmdUpdateNow;     txt = "Update now"; },
+        MENU_ITEM { command = ECmdSearchCity;    txt = "Search city"; },
+        MENU_ITEM { command = ECmdSavedCities;   txt = "Saved cities"; },
+        MENU_ITEM { command = ECmdDeleteCity;    txt = "Delete cities"; },
+        MENU_ITEM { command = ECmdCalendarNote;  txt = "Calendar note (Home)"; },
+        MENU_ITEM { command = ECmdAutoUpdate;    txt = "Auto update"; },
+        MENU_ITEM { command = ECmdSelectIap;     txt = "Access point (IAP)"; },
+        MENU_ITEM { command = ECmdLanguage;      txt = "Language (العربية)"; },
+        MENU_ITEM { command = ECmdClearOldCache; txt = "Clear old data"; },
+        MENU_ITEM { command = ECmdAbout;         txt = "About"; },
+        MENU_ITEM { command = ECmdRealExit;      txt = "Exit app"; }
+    };
+}
+
+RESOURCE DIALOG r_tt_search_dialog {
+    flags = EGeneralQueryFlags;
+    buttons = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items = {
+        DLG_LINE {
+            type = EAknCtQuery;
+            id = EGeneralQuery;
+            control = AVKON_DATA_QUERY {
+                layout = EDataLayout;
+                label = "Enter city name:";
+                control = EDWIN {
+                    flags = 0;
+                    width = 20;
+                    lines = 1;
+                    maxlength = 48;
+                };
+            };
+        }
+    };
+}
+
+RESOURCE DIALOG r_tt_search_dialog_ar {
+    flags = EGeneralQueryFlags;
+    buttons = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items = {
+        DLG_LINE {
+            type = EAknCtQuery;
+            id = EGeneralQuery;
+            control = AVKON_DATA_QUERY {
+                layout = EDataLayout;
+                label = "أدخل اسم المدينة:";
+                control = EDWIN {
+                    flags = 0;
+                    width = 20;
+                    lines = 1;
+                    maxlength = 48;
+                };
+            };
+        }
+    };
+}
+
+RESOURCE AVKON_LIST_QUERY r_tt_list_query {
+    flags = EGeneralQueryFlags;
+    softkeys = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items = {
+        AVKON_LIST_QUERY_DLG_LINE {
+            control = AVKON_LIST_QUERY_CONTROL {
+                listtype = EAknCtSinglePopupMenuListBox;
+                listbox = AVKON_LIST_QUERY_LIST { };
+                heading = "Select";
+            };
+        }
+    };
+}
+
+RESOURCE DIALOG r_tt_about_dialog {
+    flags = EGeneralQueryFlags | EEikDialogFlagNoBorder | EEikDialogFlagNoShadow;
+    buttons = R_AVKON_SOFTKEYS_OK_EMPTY;
+    items = {
+        DLG_LINE {
+            type = EAknCtPopupHeadingPane;
+            id = EAknMessageQueryHeaderId;
+            control = AVKON_HEADING {
+                label = "Weather";
+            };
+        },
+        DLG_LINE {
+            type = EAknCtMessageQuery;
+            id = EAknMessageQueryContentId;
+            control = AVKON_MESSAGE_QUERY {
+                message = "Weather v4.9 (EN + AR)\nmod by Zu N Zu\n\nData: Open-Meteo API\nAuto-start, hidden background, 10-day Calendar sync.\n\nLeft/Right: Tabs | OK: Update\nLSK: Options | RSK: Hide";
+            };
+        }
+    };
+}
+
+RESOURCE DIALOG r_tt_about_dialog_ar {
+    flags = EGeneralQueryFlags | EEikDialogFlagNoBorder | EEikDialogFlagNoShadow;
+    buttons = R_AVKON_SOFTKEYS_OK_EMPTY;
+    items = {
+        DLG_LINE {
+            type = EAknCtPopupHeadingPane;
+            id = EAknMessageQueryHeaderId;
+            control = AVKON_HEADING {
+                label = "الطقس";
+            };
+        },
+        DLG_LINE {
+            type = EAknCtMessageQuery;
+            id = EAknMessageQueryContentId;
+            control = AVKON_MESSAGE_QUERY {
+                message = "الطقس v4.9 (EN + AR)\nmod by Zu N Zu\n\nالمصدر: Open-Meteo API\nتشغيل تلقائي، إخفاء بالخلفية، مزامنة التقويم 10 أيام.\n\nيمين/يسار: التبويب | OK: تحديث\nالأيسر: خيارات | الأيمن: إخفاء";
+            };
+        }
+    };
+}
+
+RESOURCE LOCALISABLE_APP_INFO r_tt_localisable_app_info {
+    short_caption = "Weather";
+    caption_and_icon = CAPTION_AND_ICON_INFO {
+        caption = "Weather";
+        number_of_icons = 1;
+        icon_file = "\\resource\\apps\\ForecaWeather_2000E028_reg.mif";
+    };
+}

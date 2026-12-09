@@ -1,0 +1,6 @@
+#include <startupitem.rh>
+
+RESOURCE STARTUP_ITEM_INFO r_tt_startup_item {
+    executable_name = "!:\\sys\\bin\\ForecaWeather_2000E028.exe";
+    recovery = EStartupItemExPolicyNone;
+}
