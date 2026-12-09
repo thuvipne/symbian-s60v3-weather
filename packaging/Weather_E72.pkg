@@ -1,0 +1,17 @@
+&EN
+#{"Weather"}, (0x2000e028), 4, 9, 0, TYPE=SA
+%{"mod by Zu N Zu"}
+:"mod by Zu N Zu"
+
+[0x101F7961], 0, 0, 0, {"Series60ProductID"}
+[0x1028315F], 0, 0, 0, {"Series60ProductID"}
+
+"..\out\ForecaWeather_2000E028.exe"-"!:\sys\bin\ForecaWeather_2000E028.exe"
+"..\out\ForecaWeather_2000E028.r01"-"!:\resource\apps\ForecaWeather_2000E028.rsc"
+"..\out\ForecaWeather_2000E028_reg.r01"-"!:\private\10003a3f\import\apps\ForecaWeather_2000E028_reg.rsc"
+"..\out\2000e028_startup.rsc"-"c:\private\101f875a\import\[2000e028].rsc"
+"..\assets\ForecaWeather_2000E028_reg.mif"-"!:\resource\apps\ForecaWeather_2000E028_reg.mif"
+"..\assets\city.d01"-"!:\data\2000E028\city.d01"
+
+""-"C:\data\2000E028\om_v4_cfg.txt", FN
+""-"C:\data\2000E028\om_v4_cache.json", FN
