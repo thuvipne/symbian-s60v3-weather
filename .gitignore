@@ -1,0 +1,16 @@
+# Build outputs
+out/
+*.o
+*.obj
+*.elf
+*.rpp
+*.rsg
+*.r01
+*.rsc
+*.exe
+*.sis
+
+# Local signing keys (never commit private keys)
+*.key
+*.cer
+*.pem
